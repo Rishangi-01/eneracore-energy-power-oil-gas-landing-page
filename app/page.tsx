@@ -17,8 +17,12 @@ export default function Home() {
         <Services />
       </Suspense>
       <ProjectsSection />
-      <TeamSection />
-      <Testimonials /> 
+      <Suspense fallback={null}>
+        <TeamSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
       <ContactSection />
     </div>
   );
