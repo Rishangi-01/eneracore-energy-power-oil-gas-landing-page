@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import About from "@/components/About";
 import ContactSection from "@/components/ContactSection";
 import Hero from "@/components/Hero";
@@ -12,7 +13,9 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <Hero />
       <About />
-      <Services />
+      <Suspense fallback={null}>
+        <Services />
+      </Suspense>
       <ProjectsSection />
       <TeamSection />
       <Testimonials /> 
