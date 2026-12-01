@@ -3747,7 +3747,8 @@
           "height": 120
         },
         "waveImage": "/images/footer-wave.webp",
-        "copyright": "Copyright © 2026. All Rights Reserved. Powered By Lestow.",
+        "copyright": "Copyright © 2026. All Rights Reserved. Powered By ",
+        "designedBy": "Lestow.",
         "backToTopLabel": "Back to Top",
         "backToTopIcon": "↑"
       }

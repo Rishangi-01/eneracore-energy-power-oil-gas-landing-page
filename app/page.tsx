@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <About />
       <Suspense fallback={null}>
-        <Services />
+        <Services />    
       </Suspense>
       <ProjectsSection />
       <Suspense fallback={null}>

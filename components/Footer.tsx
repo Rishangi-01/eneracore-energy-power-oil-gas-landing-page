@@ -90,13 +90,13 @@ export default function Footer() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.05fr_1fr] lg:gap-0"
+          className="grid grid-cols-2 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.05fr_1fr] lg:gap-0"
         >
 
          
           <motion.div
             variants={itemVariants}
-            className="flex flex-col lg:pr-9"
+            className="flex flex-col lg:pr-9 col-span-2 lg:col-span-1"
           >
          
             <Link
@@ -213,7 +213,7 @@ export default function Footer() {
         
           <motion.div
             variants={itemVariants}
-            className="border-t border-white/20 pt-7 sm:col-span-2 sm:border-t-0 sm:pt-0 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pr-1"
+            className="border-t border-white/20 pt-7 sm:border-t-0 sm:pt-0 col-span-2 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pr-1"
           >
             <h3 className="text-[23px] font-bold tracking-tight sm:text-[25px]">
               {footerContentData.contactHeading}
@@ -268,7 +268,9 @@ export default function Footer() {
           className="relative mt-12 border-t border-white/50 py-5 text-center sm:mt-14 sm:py-6"
         >
           <p className="text-[14px] font-medium text-white/95 sm:text-[18px]">
-            {footerContentData.copyright}
+            {footerContentData.copyright} <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="text-[#f47708] hover:text-white transition-colors duration-300">
+              {footerContentData.designedBy}
+            </a>
           </p>
         </motion.div>
 
