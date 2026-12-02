@@ -53,7 +53,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-[#f8fafc] py-8 sm:py-12 lg:py-16"
+      className="relative isolate overflow-hidden bg-[#f8fafc] py-8 sm:py-12 lg:py-16 w-full"
     >
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -right-32 -top-36 h-[450px] w-[450px] rotate-45 bg-gradient-to-br from-[#e8edf5]/60 to-transparent blur-[1px]" />
