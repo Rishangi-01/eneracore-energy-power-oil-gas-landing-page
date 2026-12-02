@@ -240,7 +240,6 @@ export default function Footer() {
                         <Icon
                           size={29}
                           strokeWidth={2.7}
-                          fill={index === 0 || index === 1 ? "#f47708" : "none"}
                           className="transition-colors duration-300"
                         />
                       )}

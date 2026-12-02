@@ -101,7 +101,7 @@ export default function Testimonials() {
                 spaceBetween: 24,
               },
             }}
-            className="overflow-visible overscroll-x-hidden"
+            className="overflow-visible !overflow-x-hidden"
           >
             {testimonialsContentData.items.map((item, index) => (
               <SwiperSlide key={item.id} className="h-auto">
@@ -113,12 +113,8 @@ export default function Testimonials() {
                     duration: 0.6,
                     delay: index * 0.08,
                   }}
-                  className="group relative flex h-full min-h-[290px] flex-col overflow-hidden rounded-[25px] border border-[#dce8f7] bg-white/95 p-6 shadow-[0_8px_30px_rgba(23,65,110,0.10)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#f47708]/60 hover:shadow-[0_18px_45px_rgba(23,65,110,0.17)] sm:min-h-[272px] sm:p-7"
+                  className="group relative flex h-full min-h-[290px] flex-col rounded-[25px] border border-[#dce8f7] bg-white/95 p-6 shadow-[0_8px_30px_rgba(23,65,110,0.10)] backdrop-blur-sm transition-all duration-500 hover:border-[#f47708]/60 hover:shadow-[0_18px_45px_rgba(23,65,110,0.17)] sm:min-h-[272px] sm:p-7"
                 >
-                
-                  <div className="pointer-events-none absolute -bottom-5 -right-5 text-[#dce8f2]/60 transition-all duration-700 group-hover:scale-110 group-hover:text-[#f47708]/10">
-                    <Factory size={145} strokeWidth={0.8} />
-                  </div>
 
                 
                   <div className="relative z-10 mb-1">
@@ -164,7 +160,6 @@ export default function Testimonials() {
                   </div>
 
                  
-                  <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#f47708] transition-all duration-500 group-hover:w-full" />
                 </motion.div>
               </SwiperSlide>
             ))}

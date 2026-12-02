@@ -24,20 +24,24 @@ export default function ProjectsSection() {
       className="relative w-full overflow-hidden bg-white py-8 sm:py-12 lg:py-16"
     >
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        
 
-       
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7 }}
-          className="mb-10 text-center sm:mb-12"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="mb-10 text-center sm:mb-12 lg:mb-14"
         >
-          <h2 className="text-[27px] font-bold tracking-wide text-[#172938] sm:text-[34px]">
-            {projectsSectionContentData.heading}
-          </h2>
+          <div className="mb-2 flex items-center justify-center gap-4">
+            <span className="h-[4px] w-10 bg-[#f47708] sm:w-[60px]" />
 
-          <span className="mx-auto mt-3 block h-[3px] w-[60px] bg-[#f47708]" />
+            <span className="text-[30px] font-extrabold leading-tight tracking-tight text-[#102e50] sm:text-[40px] lg:text-[44px]">
+              {projectsSectionContentData.heading}
+            </span>
+
+            <span className="h-[4px] w-10 bg-[#f47708] sm:w-[60px]" />
+          </div>
         </motion.div>
 
       

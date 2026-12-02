@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,11 +6,7 @@ import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-} from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 
@@ -33,7 +28,6 @@ export default function TeamSection() {
       id="teams"
       className="relative w-full overflow-hidden bg-[#f8f8f8] py-8 sm:py-12 lg:py-16"
     >
-    
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
@@ -45,28 +39,31 @@ export default function TeamSection() {
         }}
       />
 
-    
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 mb-10 text-center sm:mb-12 lg:mb-14"
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="mb-10 text-center sm:mb-12 lg:mb-14"
       >
-        <div className="mb-5 flex items-center justify-center gap-3">
-          <span className="h-[2px] w-7 bg-[#f47708]" />
+        <div className="mb-2 flex items-center justify-center gap-4">
+          <span className="h-[4px] w-10 bg-[#f47708] sm:w-[60px]" />
 
-          <span className="text-[13px] font-medium uppercase tracking-[0.17em] text-[#777d8e] sm:text-sm">
+          <span className="text-lg font-bold text-[#f47708] sm:text-[25px]">
             {teamContentData.badge}
           </span>
+
+          <span className="h-[4px] w-10 bg-[#f47708] sm:w-[60px]" />
         </div>
 
-        <h2 className="text-3xl font-bold tracking-tight text-[#172938] sm:text-4xl lg:text-[38px]">
-          {teamContentData.heading}
+        <h2 className="mx-auto text-[30px] font-extrabold leading-tight tracking-tight text-[#102e50] sm:text-[40px] lg:text-[44px]">
+          {teamContentData.heading}{" "}
+          <span className="text-[#f47708]">
+            {teamContentData.highlight}
+          </span>
         </h2>
       </motion.div>
 
-      
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <Swiper
           modules={[Autoplay]}
@@ -141,7 +138,6 @@ export default function TeamSection() {
                   aria-expanded={isActive}
                   className="group relative aspect-[0.77] w-full cursor-pointer overflow-hidden bg-[#d1ced0] outline-none"
                 >
-               
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -153,14 +149,12 @@ export default function TeamSection() {
                     }`}
                   />
 
-              
                   <div
                     className={`absolute inset-0 bg-black/10 transition-opacity duration-500 ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
                   />
 
-              
                   <div
                     className={`absolute bottom-0 left-0 top-0 z-10 flex w-[78px] items-center justify-center bg-[#f47708] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
@@ -179,7 +173,6 @@ export default function TeamSection() {
                     </div>
                   </div>
 
-               
                   <div
                     className={`absolute right-4 top-4 z-20 flex flex-col gap-4 transition-all duration-500 ${
                       isActive
@@ -190,27 +183,25 @@ export default function TeamSection() {
                     {teamContentData.socialLinks.map(({ key, name }) => {
                       const Icon = socialIconMap[key];
                       return (
-                      <a
-                        key={key}
-                        href={
-                          member.social[
-                            key as keyof typeof member.social
-                          ]
-                        }
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={teamContentData.socialLabelTemplate
-                          .replace("{name}", member.name)
-                          .replace("{social}", name)}
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex h-6 w-6 items-center justify-center text-white transition-all duration-300 hover:scale-125 hover:text-[#f47708]"
-                      >
-                        {Icon && <Icon size={16} />}
-                      </a>
-                    )})}
+                        <a
+                          key={key}
+                          href={
+                            member.social[key as keyof typeof member.social]
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={teamContentData.socialLabelTemplate
+                            .replace("{name}", member.name)
+                            .replace("{social}", name)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex h-6 w-6 items-center justify-center text-white transition-all duration-300 hover:scale-125 hover:text-[#f47708]"
+                        >
+                          {Icon && <Icon size={16} />}
+                        </a>
+                      );
+                    })}
                   </div>
 
-                
                   <div
                     className={`absolute bottom-0 right-0 z-10 h-[3px] bg-[#f47708] transition-all duration-500 ${
                       isActive ? "w-full" : "w-0"
@@ -223,7 +214,6 @@ export default function TeamSection() {
         </Swiper>
       </div>
 
-     
       <div className="pointer-events-none absolute right-[7%] top-[23%] hidden h-8 w-[1px] bg-[#f47708] md:block" />
     </section>
   );

@@ -93,12 +93,14 @@ export default function ContactSection() {
                       </h3>
 
                       {item.lines.map((line, i) => (
-                        <p
+                        <a
+                          href={item.href}
+                          target="_blank"
                           key={i}
                           className="text-[12px] font-semibold leading-[1.7] text-white/90 sm:text-[13px]"
                         >
                           {line}
-                        </p>
+                        </a>
                       ))}
                     </div>
                   </motion.div>
@@ -116,7 +118,7 @@ export default function ContactSection() {
           className="flex flex-col justify-center"
         >
           <div className="mb-7">
-            <h2 className="text-[32px] font-bold leading-[1.2] tracking-tight text-[#101820] sm:text-[38px] lg:text-[36px] xl:text-[39px]">
+            <h2 className="text-[32px] font-bold leading-[1.2] tracking-tight text-[#102e50] sm:text-[38px] lg:text-[36px] xl:text-[39px]">
               {contactContentData.heading}{" "}
               <span className="inline-block rounded-[4px] bg-[#f47708] px-2 py-1 text-white">
                 {contactContentData.highlight}

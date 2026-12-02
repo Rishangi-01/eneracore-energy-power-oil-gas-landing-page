@@ -2229,7 +2229,7 @@
               "mobileEyebrow": "Contact Us",
               "requiredMarker": "*",
               "emailLabel": "Reach out",
-              "emailValue": "support@olix.com",
+              "emailValue": "info@XYZ.com",
               "phoneLabel": "Call us on",
               "phoneValue": "+1 (800) 555-2487",
               "backgroundImage": "/images/hero-bg.webp",
@@ -3353,10 +3353,10 @@
             "role": "Engineer",
             "image": "/images/team-1.webp",
             "social": {
-              "facebook": "#",
-              "twitter": "#",
-              "instagram": "#",
-              "linkedin": "#"
+              "facebook": "https://facebook.com",
+              "twitter": "https://twitter.com",
+              "instagram": "https://instagram.com",
+              "linkedin": "https://linkedin.com"
             }
           },
           {
@@ -3365,10 +3365,10 @@
             "role": "Manager",
             "image": "/images/team-2.webp",
             "social": {
-              "facebook": "#",
-              "twitter": "#",
-              "instagram": "#",
-              "linkedin": "#"
+              "facebook": "https://facebook.com",
+              "twitter": "https://twitter.com",
+              "instagram": "https://instagram.com",
+              "linkedin": "https://linkedin.com"
             }
           },
           {
@@ -3377,10 +3377,10 @@
             "role": "Architect",
             "image": "/images/team-3.webp",
             "social": {
-              "facebook": "#",
-              "twitter": "#",
-              "instagram": "#",
-              "linkedin": "#"
+              "facebook": "https://facebook.com",
+              "twitter": "https://twitter.com",
+              "instagram": "https://instagram.com",
+              "linkedin": "https://linkedin.com"
             }
           },
           {
@@ -3389,10 +3389,10 @@
             "role": "Supervisor",
             "image": "/images/team-4.webp",
             "social": {
-              "facebook": "#",
-              "twitter": "#",
-              "instagram": "#",
-              "linkedin": "#"
+              "facebook": "https://facebook.com",
+              "twitter": "https://twitter.com",
+              "instagram": "https://instagram.com",
+              "linkedin": "https://linkedin.com"
             }
           }
         ]
@@ -3538,23 +3538,26 @@
             "icon": "location",
             "title": "Our Location",
             "lines": [
-              "25 Madison Avenue, New",
-              "York, NY 10022, USA"
-            ]
+              "742 Evergreen Terrace,",
+              " 62704, United States"
+            ],
+            "href": "https://www.google.com/maps/place/25+Madison+Ave,+New+York,+NY+10022,+USA"
           },
           {
             "icon": "phone",
             "title": "Call us on",
             "lines": [
-              "+1 (800) 555-2487"
-            ]
+              "+1 000000000"
+            ],
+            "href": "tel:+100000000"
           },
           {
             "icon": "email",
             "title": "Reach out",
             "lines": [
-              "support@olix.com"
-            ]
+              "info@XYZ.com"
+            ],
+            "href": "mailto:info@XYZ.com"
           },
           {
             "icon": "clock",
@@ -3641,22 +3644,22 @@
         "socialLinks": [
           {
             "name": "Facebook",
-            "href": "facebook.com",
+            "href": "https://facebook.com",
             "icon": "facebook"
           },
           {
             "name": "LinkedIn",
-            "href": "linkedin.com",
+            "href": "https://linkedin.com",
             "icon": "linkedin"
           },
           {
             "name": "Instagram",
-            "href": "instagram.com",
+            "href": "https://instagram.com",
             "icon": "instagram"
           },
           {
             "name": "YouTube",
-            "href": "youtube.com",
+            "href": "https://youtube.com",
             "icon": "youtube"
           }
         ],
@@ -3722,7 +3725,7 @@
         "contactDetails": [
           {
             "icon": "location",
-            "text": "742 Evergreen Terrace (or 123 Main St), IL (Illinois), 62704, United States",
+            "text": "742 Evergreen Terrace, 62704, United States",
             "href": "https://www.google.com/maps/search/?api=1&query=New+Delhi+India"
           },
           {
@@ -3732,7 +3735,7 @@
           },
           {
             "icon": "phone",
-            "text": "+1 00000000",
+            "text": "+1 000000000",
             "href": "tel:+100000000"
           }
         ],
