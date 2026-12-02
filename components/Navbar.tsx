@@ -37,35 +37,45 @@ export default function Navbar() {
 
  
   useEffect(() => {
-    const sections = navbarContentData.navLinks
-      .map((link) => document.getElementById(link.href.replace("#", "")))
-      .filter((section): section is HTMLElement => section !== null);
+     let animationFrame = 0;
 
-    if (!sections.length) return;
+     const updateActiveSection = () => {
+       const marker = Math.min(window.innerHeight * 0.32, 260);
+       let currentSection =
+         navbarContentData.navLinks[0].href.replace("#", "");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio
-          );
+       navbarContentData.navLinks.forEach((link) => {
+         const id = link.href.replace("#", "");
+         const section = document.getElementById(id);
 
-        if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: [0, 0.1, 0.25, 0.5, 0.75],
-      }
-    );
+         if (section && section.getBoundingClientRect().top <= marker) {
+           currentSection = id;
+         }
+       });
 
-    sections.forEach((section) => observer.observe(section));
+       setActiveSection(currentSection);
+     };
 
-    return () => observer.disconnect();
+     const scheduleUpdate = () => {
+       window.cancelAnimationFrame(animationFrame);
+       animationFrame = window.requestAnimationFrame(updateActiveSection);
+     };
+
+     scheduleUpdate();
+     window.addEventListener("scroll", scheduleUpdate, { passive: true });
+     window.addEventListener("resize", scheduleUpdate);
+     window.addEventListener("hashchange", scheduleUpdate);
+
+     const observer = new MutationObserver(scheduleUpdate);
+     observer.observe(document.body, { childList: true, subtree: true });
+
+     return () => {
+       window.cancelAnimationFrame(animationFrame);
+       window.removeEventListener("scroll", scheduleUpdate);
+       window.removeEventListener("resize", scheduleUpdate);
+       window.removeEventListener("hashchange", scheduleUpdate);
+       observer.disconnect();
+     };
   }, []);
 
   
@@ -142,6 +152,7 @@ export default function Navbar() {
                 key={index}
                 href={link.href}
                 onClick={() => handleNavClick(id)}
+                aria-current={isActive ? "page" : undefined}
                 initial={{ opacity: 0, y: -12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -265,6 +276,7 @@ export default function Navbar() {
                       key={index}
                       href={link.href}
                       onClick={() => handleNavClick(id)}
+                      aria-current={isActive ? "page" : undefined}
                       initial={{ opacity: 0, x: -15 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
