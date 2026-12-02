@@ -63,7 +63,6 @@ export default function Services() {
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-[#f47708]/[0.04] blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-12">
-
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -102,6 +101,12 @@ export default function Services() {
             ease: [0.22, 1, 0.36, 1],
           }}
           className="services-swiper relative"
+          style={{
+            width: "100%",
+            maxWidth: "100%",
+            overflow: "hidden",
+            padding: "12px 0",
+          }}
         >
           <Swiper
             modules={[Autoplay, A11y]}
@@ -134,7 +139,7 @@ export default function Services() {
                 spaceBetween: 24,
               },
             }}
-            className="overflow-visible"
+            className="!overflow-visible"
           >
             {carouselServices.map((service, index) => {
               const Icon = serviceIcons[service.icon];

@@ -31,7 +31,7 @@ export default function ProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-10 text-center sm:mb-12 lg:mb-14"
+          className="mb-8 text-center sm:mb-8 lg:mb-8"
         >
           <div className="mb-2 flex items-center justify-center gap-4">
             <span className="h-[4px] w-10 bg-[#f47708] sm:w-[60px]" />
